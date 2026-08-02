@@ -1,0 +1,12 @@
+id: jenkins-detect
+info:
+  name: Jenkins CI Detected
+  severity: info
+  description: Jenkins continuous-integration dashboard detected, a high-value target for script console and credential access.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: Jenkins
+  - type: word
+    words: Dashboard

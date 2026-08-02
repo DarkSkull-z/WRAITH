@@ -1,0 +1,12 @@
+id: wordpress-login-page
+info:
+  name: WordPress Login Page
+  severity: info
+  description: WordPress wp-login or wp-admin interface detected, useful for credential attacks and version fingerprinting.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: wp-login.php
+  - type: word
+    words: WordPress

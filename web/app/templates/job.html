@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WRAITH — job {{ job.id }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="back">← dashboard</a>
+    <h1>Job <code>{{ job.id }}</code></h1>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>{{ job.target }}</h2>
+      <p class="meta">
+        status: <span class="status status-{{ job.status }}">{{ job.status }}</span> &middot;
+        modules: {{ job.modules | join(', ') }} &middot;
+        created: {{ job.created_at.strftime('%Y-%m-%d %H:%M:%S') }}
+        {% if job.error %}<br><span class="error">{{ job.error }}</span>{% endif %}
+      </p>
+      <div id="progress" class="progress-log"></div>
+
+      {% if job.status == 'done' and job.report %}
+      <div class="exports">
+        <strong>Export:</strong>
+        <a href="/jobs/{{ job.id }}/export/markdown">Markdown</a> &middot;
+        <a href="/jobs/{{ job.id }}/export/html">HTML</a> &middot;
+        <a href="/jobs/{{ job.id }}/export/json">JSON</a>
+      </div>
+      {% endif %}
+    </section>
+
+    {% if job.status == 'done' and job.report %}
+    <section class="panel wide">
+      <h2>Findings ({{ job.report.findings | length }})</h2>
+      {% set findings = job.report.findings | sort(attribute='confidence', reverse=true) %}
+      <table class="findings">
+        <thead>
+          <tr><th>Sev</th><th>Score</th><th>Module</th><th>Finding</th><th>URL</th></tr>
+        </thead>
+        <tbody>
+        {% for f in findings %}
+          <tr class="sev-{{ f.severity.value }}">
+            <td>{{ f.severity.value | upper }}</td>
+            <td>{{ f.confidence }} <small>({{ f.label }})</small></td>
+            <td><code>{{ f.module }}</code></td>
+            <td>{{ f.title }}</td>
+            <td class="url">{{ f.url }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">No findings above threshold.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+
+      {% if job.report.recon %}
+      <h3>Recon summary</h3>
+      <ul class="recon-summary">
+        <li>Subdomains: {{ job.report.recon.subdomains | length }}</li>
+        <li>Open ports: {{ job.report.recon.open_ports | length }}</li>
+        <li>DNS records: {{ job.report.recon.dns_records | length }}</li>
+        {% if job.report.recon.axfr.vulnerable %}
+        <li class="critical">⚠ AXFR zone transfer allowed by {{ job.report.recon.axfr.nameservers | join(', ') }}</li>
+        {% endif %}
+        {% if job.report.recon.technologies %}
+        <li>Technologies:
+          {% for t in job.report.recon.technologies %}{{ t.name }}{% if t.version %} {{ t.version }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+        </li>
+        {% endif %}
+      </ul>
+      {% endif %}
+    </section>
+    {% endif %}
+  </main>
+
+  <script src="/static/app.js"></script>
+  <script>WraithJob.watch("{{ job.id }}", "{{ job.status }}");</script>
+</body>
+</html>

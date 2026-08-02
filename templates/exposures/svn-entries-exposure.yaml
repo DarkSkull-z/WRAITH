@@ -1,0 +1,12 @@
+id: svn-entries-exposure
+info:
+  name: Exposed SVN Entries File
+  severity: high
+  description: The .svn/entries file is publicly accessible, leaking Subversion repository metadata.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: svn://
+  - type: word
+    words: dir

@@ -1,0 +1,10 @@
+id: x-powered-by-info-leak
+info:
+  name: Default Framework Page Info Leak
+  severity: info
+  description: Body exposes a default framework error page. The authoritative X-Powered-By header leak is verified by the Python orchestrator; this detects the default Express/Node body fingerprint.
+matchers:
+  - type: status
+    status: 404
+  - type: word
+    words: Cannot GET

@@ -1,0 +1,12 @@
+id: phpmyadmin-detect
+info:
+  name: phpMyAdmin Panel Detected
+  severity: medium
+  description: phpMyAdmin database administration interface is exposed, a high-value target for credential attacks and known CVEs.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: phpMyAdmin
+  - type: word
+    words: Documentation

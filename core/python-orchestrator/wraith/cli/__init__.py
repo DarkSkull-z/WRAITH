@@ -1,0 +1,1 @@
+"""WRAITH command-line interface."""

@@ -1,0 +1,12 @@
+id: apache-tomcat-default-page
+info:
+  name: Apache Tomcat Default Page
+  severity: info
+  description: Apache Tomcat default landing page detected; often paired with default manager credentials on fresh installs.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: Apache Tomcat
+  - type: word
+    words: If you're seeing this page

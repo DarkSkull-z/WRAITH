@@ -1,0 +1,10 @@
+id: cors-wildcard-reflected
+info:
+  name: CORS Wildcard Misconfiguration
+  severity: low
+  description: Body reflects an open CORS fingerprint. Authoritative Access-Control-Allow-Origin header checks are performed by the Python orchestrator; this template flags reflected-origin body signals.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: Access-Control-Allow-Origin

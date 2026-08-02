@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  wraith:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: wraith:latest
+    container_name: wraith
+    ports:
+      - "8000:8000"
+    # Mount templates + wordlists so you can tweak them without rebuilding.
+    volumes:
+      - ../templates:/app/templates:ro
+      - ../wordlists:/app/wordlists:ro
+      # Persist generated reports to the host for easy retrieval.
+      - wraith-runs:/app/runs
+    environment:
+      WRAITH_BIN_DIR: /usr/local/bin
+    restart: unless-stopped
+    command: ["web", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "wraith", "doctor"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  wraith-runs:

@@ -1,0 +1,10 @@
+id: missing-security-headers
+info:
+  name: Missing Security Headers on Landing Page
+  severity: info
+  description: Landing/welcome page returns 200 without body-level hardening. Authoritative missing-header detection (X-Frame-Options, CSP, HSTS) is done by the Python orchestrator; this flags unhardened welcome pages.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: Welcome to

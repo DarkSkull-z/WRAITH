@@ -1,0 +1,10 @@
+id: env-file-exposure
+info:
+  name: Exposed .env File
+  severity: critical
+  description: The .env file is publicly accessible, leaking application secrets and configuration.
+matchers:
+  - type: status
+    status: 200
+  - type: regex
+    regex: (APP_ENV|APP_KEY|DB_PASSWORD|SECRET_KEY|API_KEY|AWS_SECRET|DATABASE_URL)=

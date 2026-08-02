@@ -1,0 +1,80 @@
+# === Build artifacts ===
+/bin/
+/dist/
+/build/
+/target/
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.o
+*.obj
+
+# === Rust ===
+core/rust-fuzzer/target/
+core/rust-fuzzer/Cargo.lock
+
+# === Go ===
+core/go-recon/wraith-recon
+core/go-recon/wraith-recon.exe
+core/go-recon/dist/
+
+# === C ===
+core/c-matcher/build/
+core/c-matcher/*.o
+core/c-matcher/*.so
+core/c-matcher/*.a
+core/c-matcher/wraith-match
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+develop-eggs/
+*.whl
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+dist/
+
+# === Web / Node (if a build step is added later) ===
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# === IDE / Editor ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# === Wraith runtime artifacts ===
+runs/
+results/
+*.log
+*.tmp
+*.bak
+*.orig
+
+# === Local secrets / config overrides ===
+.env
+.env.local
+config.local.yaml
+secrets.yaml

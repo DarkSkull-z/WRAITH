@@ -1,0 +1,10 @@
+id: exposed-admin-panel
+info:
+  name: Exposed Administrator Login Panel
+  severity: medium
+  description: An administrator login panel is publicly reachable, presenting a credential-attack surface.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: Administrator Login

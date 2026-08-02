@@ -1,0 +1,12 @@
+id: phpinfo-exposed
+info:
+  name: Exposed phpinfo() Page
+  severity: low
+  description: A phpinfo() output page is publicly accessible, leaking PHP version, modules, paths, and server configuration.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: PHP Version
+  - type: word
+    words: phpinfo()

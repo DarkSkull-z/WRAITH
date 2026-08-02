@@ -1,0 +1,10 @@
+id: git-head-exposure
+info:
+  name: Exposed .git/HEAD File
+  severity: high
+  description: The .git/HEAD file is publicly accessible, leaking repository metadata.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: ref: refs/heads/

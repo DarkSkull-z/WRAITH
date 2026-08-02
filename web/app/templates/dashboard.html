@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WRAITH dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <pre class="logo"> _    __   __ ___ _      _
+| |   \ \ / /| _ \ |    /_\  _ __  _ __
+| |__  \ V / |  _/ |__ / _ \| ' \| '  \
+|____|  \_/  |_| |____/_/ \_\_|_|_|_|_|_|
+</pre>
+    <span class="tag">phantom-grade web recon &middot; authorized use only</span>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>New scan</h2>
+      <form action="/scan" method="post" class="scan-form">
+        <label>Target
+          <input type="text" name="target" placeholder="example.com" required>
+        </label>
+        <label>Modules <small>(comma-separated, blank = all)</small>
+          <input type="text" name="modules" placeholder="subdomains,dirs,vulns,headers">
+        </label>
+        <label>Threshold
+          <select name="threshold">
+            <option value="LOW">LOW (30+)</option>
+            <option value="MEDIUM">MEDIUM (60+)</option>
+            <option value="HIGH">HIGH (85+)</option>
+            <option value="UNVERIFIED">UNVERIFIED (0+)</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="confirm" required>
+          I am <strong>authorized</strong> to test this target
+        </label>
+        <label class="check">
+          <input type="checkbox" name="allow_private">
+          Allow private/loopback
+        </label>
+        <button type="submit">Launch scan →</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Toolchain</h2>
+      <ul class="toolchain">
+        <li class="{{ 'ok' if toolchain.recon else 'missing' }}">wraith-recon (Go)</li>
+        <li class="{{ 'ok' if toolchain.fuzz else 'missing' }}">wraith-fuzz (Rust)</li>
+        <li class="{{ 'ok' if toolchain.match else 'missing' }}">wraith-match (C)</li>
+        {% for integ in toolchain.integrations %}
+        <li class="ok">{{ integ }} (integration)</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel wide">
+      <h2>Recent jobs</h2>
+      {% if jobs %}
+      <table>
+        <thead><tr><th>ID</th><th>Target</th><th>Status</th><th>Created</th><th></th></tr></thead>
+        <tbody>
+        {% for job in jobs %}
+          <tr>
+            <td><code>{{ job.id }}</code></td>
+            <td>{{ job.target }}</td>
+            <td><span class="status status-{{ job.status }}">{{ job.status }}</span></td>
+            <td>{{ job.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td><a href="/jobs/{{ job.id }}">open →</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">No scans yet. Launch one above.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/wraithsec/wraith">WRAITH</a> &middot; MIT license &middot;
+    <a href="/healthz">health</a>
+  </footer>
+</body>
+</html>

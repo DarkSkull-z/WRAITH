@@ -1,0 +1,19 @@
+id: github-pages-takeover
+info:
+  name: GitHub Pages Subdomain Takeover
+  author: wraith
+  severity: high
+  description: Detects unclaimed GitHub Pages mapped to a subdomain.
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 404
+      - type: word
+        words:
+          - "There isn't a GitHub Pages site here."
+          - "For root URLs (like http://example.com/) you must provide an index.html file"

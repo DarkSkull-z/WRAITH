@@ -1,0 +1,12 @@
+id: directory-listing-enabled
+info:
+  name: Directory Listing Enabled
+  severity: low
+  description: Web server auto-indexes directories, exposing file and folder names in the body. Header-only misconfig signals are checked by the Python orchestrator.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: Index of /
+  - type: word
+    words: Last modified

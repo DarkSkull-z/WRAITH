@@ -1,0 +1,12 @@
+id: git-config-exposure
+info:
+  name: Exposed .git/config File
+  severity: high
+  description: The .git/config file is publicly accessible, leaking repository configuration.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: '[core]'
+  - type: word
+    words: repositoryformatversion

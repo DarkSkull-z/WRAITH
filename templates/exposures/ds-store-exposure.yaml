@@ -1,0 +1,12 @@
+id: ds-store-exposure
+info:
+  name: Exposed .DS_Store File
+  severity: low
+  description: The .DS_Store macOS metadata file is publicly accessible, leaking directory and filename listings.
+matchers:
+  - type: status
+    status: 200
+  - type: word
+    words: Bud1
+  - type: word
+    words: DSDB

@@ -1,0 +1,10 @@
+id: s3-bucket-takeover
+info:
+  name: Dangling S3 Bucket Subdomain Takeover
+  severity: high
+  description: Subdomain points to an unclaimed AWS S3 bucket (NoSuchBucket), allowing attacker-controlled content hosting.
+matchers:
+  - type: status
+    status: 404
+  - type: word
+    words: NoSuchBucket

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WRAITH — jobs</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="back">← dashboard</a>
+    <h1>All jobs</h1>
+  </header>
+  <main>
+    <section class="panel wide">
+      {% if jobs %}
+      <table>
+        <thead><tr><th>ID</th><th>Target</th><th>Status</th><th>Created</th><th></th></tr></thead>
+        <tbody>
+        {% for job in jobs %}
+          <tr>
+            <td><code>{{ job.id }}</code></td>
+            <td>{{ job.target }}</td>
+            <td><span class="status status-{{ job.status }}">{{ job.status }}</span></td>
+            <td>{{ job.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td><a href="/jobs/{{ job.id }}">open →</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">No jobs yet.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

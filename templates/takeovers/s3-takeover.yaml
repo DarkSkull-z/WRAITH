@@ -1,0 +1,19 @@
+id: s3-takeover
+info:
+  name: S3 Bucket Subdomain Takeover
+  author: wraith
+  severity: high
+  description: Detects unclaimed Amazon S3 buckets mapped to a subdomain.
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 404
+      - type: word
+        words:
+          - "The specified bucket does not exist"
+          - "NoSuchBucket"
